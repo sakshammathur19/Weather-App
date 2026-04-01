@@ -58,7 +58,6 @@ function App() {
     }
   };
 
-  // 🔄 Load default city
   useEffect(() => {
     fetchWeatherData();
   }, []);
@@ -72,7 +71,6 @@ function App() {
     fetchWeatherData();
   };
 
-  // 🌤️ ICON (SAFE)
   const getWeatherIconUrl = (main) => {
     switch (main) {
       case "Clouds":
@@ -93,10 +91,8 @@ function App() {
       <div className="container">
         <h1 className="container_date">{formattedDate}</h1>
 
-        {/* 🔄 LOADING */}
         {loading && <h2>Loading... ⏳</h2>}
 
-        {/* ✅ DATA */}
         {!loading && weatherData && (
           <div className="weather_data">
             <h2 className="container_city">{weatherData?.name}</h2>
@@ -112,7 +108,6 @@ function App() {
 
             <h2 className="country_per">{weatherData?.weather?.[0]?.main}</h2>
 
-            {/* 🔍 SEARCH */}
             <form className="form" onSubmit={handleSubmit}>
               <input
                 type="text"
